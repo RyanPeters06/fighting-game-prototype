@@ -199,9 +199,14 @@ createRoot(uiRoot).render(
 // breakpoint.
 declare global {
   interface Window {
-    __game?: { store: GameStore; bus: EventBus; context: GameContext };
+    __game?: {
+      store: GameStore;
+      bus: EventBus;
+      context: GameContext;
+      phaser: Phaser.Game;
+    };
   }
 }
-window.__game = { store, bus, context };
+window.__game = { store, bus, context, phaser: game };
 
 export { context, game, store, bus };

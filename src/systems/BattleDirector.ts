@@ -21,6 +21,9 @@ export const BATTLE_DIRECTOR = new ServiceKey<BattleDirector>('BattleDirector');
  */
 const MAX_STEPS_PER_FRAME = 5;
 
+/** Publish the match clock four times a second rather than every frame. */
+const CLOCK_SYNC_INTERVAL_FRAMES = 15;
+
 /**
  * Owns the fixed-timestep loop and the order gameplay systems run in.
  *
@@ -57,6 +60,7 @@ export class BattleDirector implements System {
   private accumulator = 0;
   private isRunning = false;
   private elapsedMs = 0;
+  private framesSinceClockSync = 0;
 
   init(context: GameContext): void {
     this.input = context.require(INPUT_SERVICE);
@@ -75,6 +79,7 @@ export class BattleDirector implements System {
   start(): void {
     this.accumulator = 0;
     this.elapsedMs = 0;
+    this.framesSinceClockSync = 0;
     this.isRunning = true;
     this.combat.reset();
     this.team.reset();
@@ -84,6 +89,9 @@ export class BattleDirector implements System {
   /** Stop simulating. The scene stays up so the result screen has a backdrop. */
   stop(): void {
     this.isRunning = false;
+    // Flush the exact final time so the result screen isn't up to a quarter of
+    // a second short.
+    this.publishElapsed();
   }
 
   get running(): boolean {
@@ -138,6 +146,20 @@ export class BattleDirector implements System {
     this.team.step();
 
     this.elapsedMs += COMBAT_FRAME_MS;
+
+    // The match clock is only read by the result screen, so publishing it
+    // every frame would allocate a fresh battle slice sixty times a second and
+    // wake every store listener for a value nothing on screen is showing.
+    // Four updates a second is well past what a seconds-resolution readout
+    // needs. The exact final value is published by `stop()`.
+    this.framesSinceClockSync += 1;
+    if (this.framesSinceClockSync >= CLOCK_SYNC_INTERVAL_FRAMES) {
+      this.framesSinceClockSync = 0;
+      this.publishElapsed();
+    }
+  }
+
+  private publishElapsed(): void {
     this.store.setBattleField('elapsedMs', Math.round(this.elapsedMs));
   }
 

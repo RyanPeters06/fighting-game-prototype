@@ -208,6 +208,13 @@ export class TeamSystem implements System {
     if (this.isMatchOver) return;
     this.isMatchOver = true;
 
+    // The KO that ends the match happens *inside* `CombatSystem.step`, before
+    // this frame's `syncStore` would have run — and `step` short-circuits once
+    // `isMatchOver` is set, so without an explicit sync here the killing blow
+    // never reaches the store and the result screen shows the losing team's
+    // last monster still alive.
+    this.syncStore();
+
     this.store.setBattleField('winner', winner);
     this.store.recordMatchResult(winner === 'player');
 

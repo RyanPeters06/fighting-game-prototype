@@ -93,7 +93,8 @@ export function TeamSelectScreen() {
 
   return (
     <div className="scanlines relative flex h-full w-full flex-col gap-4 overflow-y-auto px-6 py-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      {/* Right padding leaves room for the always-present OPTIONS button. */}
+      <header className="flex flex-wrap items-end justify-between gap-3 pr-28">
         <div>
           <h2 className="text-lg">BUILD YOUR TEAM</h2>
           <p className="mt-1 text-[8px] text-parchment/50">

@@ -113,7 +113,7 @@ export function ResultScreen() {
           TIME <span className="text-parchment/80">{seconds}s</span>
         </span>
         <span>
-          BEST COMBO <span className="text-parchment/80">{battle.comboCount}</span>
+          BEST COMBO <span className="text-parchment/80">{battle.bestCombo}</span>
         </span>
       </div>
 

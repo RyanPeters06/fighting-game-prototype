@@ -472,6 +472,10 @@ export class CombatSystem implements System {
     // The player's combo counter tracks hits landed *on the opponent*.
     if (victim.side === 'opponent') {
       this.store.setBattleField('comboCount', combo.hits);
+      // `comboCount` is reset the moment the victim leaves hitstun, so the
+      // running maximum has to be recorded here to survive for the results.
+      const best = this.store.getState().battle?.bestCombo ?? 0;
+      if (combo.hits > best) this.store.setBattleField('bestCombo', combo.hits);
     }
 
     if (isKO) {

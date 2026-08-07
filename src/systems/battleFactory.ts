@@ -68,6 +68,7 @@ export function createBattleSnapshot(
     ),
     winner: null,
     comboCount: 0,
+    bestCombo: 0,
     isPaused: false,
     elapsedMs: 0,
   };

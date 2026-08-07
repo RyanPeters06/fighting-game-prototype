@@ -41,6 +41,8 @@ export interface BattleSnapshot {
   readonly winner: Side | null;
   /** Player's current combo count, reset when the opponent leaves hitstun. */
   readonly comboCount: number;
+  /** Highest combo the player reached this match. Survives the reset. */
+  readonly bestCombo: number;
   readonly isPaused: boolean;
   readonly elapsedMs: number;
 }
