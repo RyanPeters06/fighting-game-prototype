@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Monster Brawler — a Pokemon x Brawlhalla platform-fighter prototype."
+    />
+    <title>Monster Brawler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!--
+      Two stacked layers, never nested:
+        #game-root  — the Phaser canvas, owns the game loop.
+        #ui-root    — the React overlay, pointer-events:none by default so
+                      clicks fall through to the canvas unless a panel opts in.
+      Keeping them siblings is what guarantees React can never trigger a
+      Phaser re-layout, and vice versa.
+    -->
+    <div id="game-root"></div>
+    <div id="ui-root"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
