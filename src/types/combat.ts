@@ -16,12 +16,7 @@ export const COMBAT_FRAME_MS = 1000 / COMBAT_FRAME_RATE;
 
 /** Which button/direction combination produces a move. */
 export type MoveInput =
-  | 'neutralLight'
-  | 'sideLight'
-  | 'downLight'
-  | 'airLight'
-  | 'airDownLight'
-  | 'signature';
+  'neutralLight' | 'sideLight' | 'downLight' | 'airLight' | 'airDownLight' | 'signature';
 
 /** Broad category, used for UI grouping and AI weighting. */
 export type MoveKind = 'light' | 'signature';
@@ -99,15 +94,7 @@ export interface ActiveHitbox {
 
 /** The finite states a fighter can occupy. Mutually exclusive by construction. */
 export type FighterState =
-  | 'spawning'
-  | 'idle'
-  | 'run'
-  | 'jump'
-  | 'fall'
-  | 'attack'
-  | 'hitstun'
-  | 'dodge'
-  | 'ko';
+  'spawning' | 'idle' | 'run' | 'jump' | 'fall' | 'attack' | 'hitstun' | 'dodge' | 'ko';
 
 /** Result of a single hit resolution, broadcast for UI/audio/FX to react to. */
 export interface HitResult {

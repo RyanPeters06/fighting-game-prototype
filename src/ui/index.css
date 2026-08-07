@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: #05060d;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+    color: #e8e4d9;
+    -webkit-font-smoothing: none;
+  }
+
+  /* Keep generated pixel art crisp at every scale factor. */
+  canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+}
+
+@layer components {
+  /*
+   * The two layers are absolutely positioned siblings. #ui-root ignores
+   * pointer events by default so clicks reach the canvas; interactive panels
+   * opt back in with `.ui-interactive`.
+   */
+  #game-root,
+  #ui-root {
+    position: fixed;
+    inset: 0;
+  }
+
+  #game-root {
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  #ui-root {
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .ui-interactive {
+    pointer-events: auto;
+  }
+
+  /* A chunky bevelled panel — the base of every menu surface. */
+  .panel {
+    @apply border-2 border-edge bg-panel/95 shadow-[0_0_0_4px_rgba(5,6,13,0.85),0_18px_40px_rgba(0,0,0,0.55)];
+  }
+
+  .btn {
+    @apply ui-interactive border-2 border-edge bg-slate px-6 py-4 text-parchment transition-colors duration-100;
+    @apply hover:border-volt hover:bg-panel focus-visible:border-volt focus-visible:outline-none;
+    @apply disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-edge disabled:hover:bg-slate;
+  }
+
+  .btn-primary {
+    @apply border-volt bg-volt/15 text-volt hover:bg-volt/25;
+  }
+
+  /* Scanline overlay, applied to full-screen menus for a CRT feel. */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    );
+  }
+}

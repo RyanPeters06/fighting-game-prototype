@@ -215,9 +215,7 @@ export class GameStore {
   /** Records a defeated species into the collection, ignoring duplicates. */
   addToCollection(monsterId: MonsterId): void {
     this.update((state) =>
-      state.collection.includes(monsterId)
-        ? {}
-        : { collection: [...state.collection, monsterId] },
+      state.collection.includes(monsterId) ? {} : { collection: [...state.collection, monsterId] },
     );
   }
 

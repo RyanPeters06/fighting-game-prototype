@@ -91,7 +91,7 @@ export class EventBus {
       set = new Set();
       this.handlers.set(name, set);
     }
-    set.add(handler as (payload: never) => void);
+    set.add(handler);
     return () => this.off(name, handler);
   }
 
@@ -106,7 +106,7 @@ export class EventBus {
 
   /** Remove a specific handler. */
   off<K extends GameEventName>(name: K, handler: GameEventHandler<K>): void {
-    this.handlers.get(name)?.delete(handler as (payload: never) => void);
+    this.handlers.get(name)?.delete(handler);
   }
 
   /** Publish an event to all current subscribers. */

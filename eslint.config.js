@@ -62,12 +62,16 @@ export default tseslint.config(
     },
   },
 
-  // Config files run in Node and are outside the src tsconfig project.
+  // Build config and the map generator run in Node and sit outside the `src`
+  // tsconfig project, so type-aware rules cannot resolve them.
   {
-    files: ['*.config.{js,ts}', '*.config.*.{js,ts}'],
+    files: ['*.config.{js,mjs,ts}', 'tools/**/*.{js,mjs}'],
+    extends: [tseslint.configs.disableTypeChecked],
     languageOptions: {
       globals: globals.node,
     },
-    ...tseslint.configs.disableTypeChecked,
+    rules: {
+      'no-console': 'off',
+    },
   },
 );

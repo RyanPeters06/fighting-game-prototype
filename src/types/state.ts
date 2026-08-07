@@ -7,13 +7,7 @@ import type { LoadoutEntry } from './monsters';
  * `main.ts` starts the matching Phaser scene from it.
  */
 export type GamePhase =
-  | 'boot'
-  | 'title'
-  | 'trainerSelect'
-  | 'teamSelect'
-  | 'battleIntro'
-  | 'battle'
-  | 'result';
+  'boot' | 'title' | 'trainerSelect' | 'teamSelect' | 'battleIntro' | 'battle' | 'result';
 
 /** Per-fighter state that the UI needs. Rendering-only data stays in Phaser. */
 export interface FighterSnapshot {

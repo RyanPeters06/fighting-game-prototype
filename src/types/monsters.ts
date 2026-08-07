@@ -75,8 +75,14 @@ export interface WeaponDefinition {
   readonly description: string;
   /** Accent colour used when drawing the weapon onto the monster sprite. */
   readonly tint: number;
-  /** Every light-attack input this weapon answers. */
+  /** The move each light-attack input opens with. These are the entry points. */
   readonly moves: Readonly<Record<Exclude<MoveInput, 'signature'>, MoveDefinition>>;
+  /**
+   * Follow-up moves that are only reachable through another move's
+   * `cancelInto`. This is what turns a single button into a combo string:
+   * `neutralLight` opens the chain, and holding the timing continues it.
+   */
+  readonly chain: readonly MoveDefinition[];
 }
 
 /** A playable trainer. Stands at the back of the arena and reacts to the fight. */

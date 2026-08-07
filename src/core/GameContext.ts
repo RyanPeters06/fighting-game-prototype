@@ -56,15 +56,15 @@ export class GameContext {
 
   /** Publish a service implementation under a typed key. */
   provide<T>(key: ServiceKey<T>, implementation: T): void {
-    if (this.services.has(key as ServiceKey<unknown>)) {
+    if (this.services.has(key)) {
       console.warn(`[GameContext] service "${key.name}" was replaced.`);
     }
-    this.services.set(key as ServiceKey<unknown>, implementation);
+    this.services.set(key, implementation);
   }
 
   /** Retrieve a service, throwing if it was never provided. */
   require<T>(key: ServiceKey<T>): T {
-    const found = this.services.get(key as ServiceKey<unknown>);
+    const found = this.services.get(key);
     if (found === undefined) {
       throw new Error(
         `[GameContext] required service "${key.name}" is not registered. ` +
@@ -76,7 +76,7 @@ export class GameContext {
 
   /** Retrieve a service, or `undefined` if absent. */
   tryGet<T>(key: ServiceKey<T>): T | undefined {
-    return this.services.get(key as ServiceKey<unknown>) as T | undefined;
+    return this.services.get(key) as T | undefined;
   }
 
   /**

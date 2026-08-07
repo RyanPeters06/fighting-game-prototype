@@ -30,9 +30,7 @@ export function approach(current: number, target: number, maxDelta: number): num
 
 /** Standard AABB overlap test. Touching edges do not count as overlapping. */
 export function rectsOverlap(a: Rect, b: Rect): boolean {
-  return (
-    a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y
-  );
+  return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 }
 
 /** Centre point of a rect. */
